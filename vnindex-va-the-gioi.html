@@ -1,0 +1,412 @@
+<title>VN-Index và thế giới</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer, calm and trustworthy
+   IDEA the Vietnamese price board (bảng điện): dark board, green up, red down, yellow reference
+   PICTURE a locomotive (US) pulling a wagon (VN) that has its own small engine
+   COLOUR white page, deep board #0e1813, green #1fb86a, red #e5484d, yellow #f5c400
+   TYPE Be Vietnam Pro 800 for titles, 400/500 for text
+   LAYOUT title band + train picture; deck as a native horizontal scroller, slide screen above its voice-over; list mode stacks all */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f0d);--ink:light-dark(#111714,#e9efeb);--mute:light-dark(#4a5650,#a7b4ad);--line:light-dark(#dfe5e1,#26302b);--soft:light-dark(#f3f6f4,#141b17);--board:#0e1813;--bink:#eef4f0;--bmute:#9fb2a8;--up:#1fb86a;--dn:#e5484d;--ref:#f5c400;--sky:#5bb8f5}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+.hero{display:grid;gap:24px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.lede{font-size:17px;color:var(--mute);max-width:60ch;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--soft)}
+.train{background:var(--board);border-radius:14px;overflow:hidden;min-height:250px;position:relative}
+.train svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.t-fact{background:color-mix(in srgb,var(--up) 22%,transparent);color:light-dark(#0b6b3c,#7fe0ad)}
+.t-read{background:color-mix(in srgb,var(--sky) 24%,transparent);color:light-dark(#0b5585,#9fd6fb)}
+.t-scen{background:color-mix(in srgb,var(--ref) 30%,transparent);color:light-dark(#6d5600,#ffe27a)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots button{min-height:28px;min-width:28px;padding:0;font-size:12px;border-radius:6px}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;scrollbar-width:thin;padding-bottom:8px}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;gap:16px;align-content:start}
+.deck.list{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:48px}
+.deck.list .slide{border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:1000px){.slide{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.screen{background:var(--board);color:var(--bink);border-radius:14px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:14px;aspect-ratio:16/9;font-size:clamp(15px,1.6vw,18px);line-height:1.45}
+@media(max-width:700px){.screen{aspect-ratio:auto}}
+.screen .no{color:var(--ref);font-weight:800;font-size:14px}
+.screen h3{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.screen ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.screen small{color:var(--bmute);font-size:13px}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}.ref{color:var(--ref);font-weight:700}.sk{color:var(--sky);font-weight:700}
+.chain{display:grid;gap:6px}
+.chain div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;background:#17241d;border-radius:8px;padding:8px 10px}
+.chain b{color:var(--ref);font-size:13px;font-weight:800;padding-top:2px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+.box{background:#17241d;border-radius:10px;padding:10px 12px}
+.box h4{margin:0 0 4px;font-size:15px}
+.big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vo{display:grid;gap:12px;align-content:start}
+.vo h3{margin:0;font-size:20px;line-height:1.25}
+.vo p{margin:0}
+.vo .lbl{font-size:14px;font-weight:700;color:var(--mute)}
+.say{border-left:3px solid var(--up);padding-left:14px;display:grid;gap:10px}
+.edit{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mute)}
+.edit b{color:var(--ink)}
+.dur{font-size:14px;color:var(--mute);white-space:nowrap}
+.src{columns:2 22em;column-gap:32px;font-size:14px;padding-left:1.1em}
+.src li{break-inside:avoid;margin-bottom:6px}
+.src a{color:inherit;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #2a3a31;padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--ref);font-weight:700}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.wheel{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}.puff{animation:puff 3s ease-in-out infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes puff{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.6;transform:translateY(-6px)}}
+</style>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Chứng khoán thế giới tác động đến VN-Index như thế nào?</h1>
+      <p class="lede">Kịch bản video 16 slide cho người mới bắt đầu (F0). Mỗi slide gồm phần chữ hiển thị trên màn hình, lời thoại và gợi ý dựng hình. Thời lượng khoảng 5–6 phút; muốn rút xuống 4 phút thì bỏ các câu trong ngoặc vuông [ ].</p>
+      <div class="meta">
+        <span class="chip">Dữ liệu cập nhật đến 02/12/2026</span>
+        <span class="chip">Trước cuộc họp Fed ngày 8–9/12/2026</span>
+      </div>
+      <div class="legend">
+        <span><span class="tag t-fact">Dữ kiện</span> đã xảy ra, có nguồn</span>
+        <span><span class="tag t-read">Diễn giải</span> cách hiểu phổ biến</span>
+        <span><span class="tag t-scen">Kịch bản</span> có thể xảy ra, chưa chắc chắn</span>
+      </div>
+    </div>
+    <div class="train" aria-label="Hình minh họa: đầu tàu Mỹ kéo toa tàu Việt Nam, toa tàu có động cơ riêng">
+      <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1813"/><stop offset="1" stop-color="#173126"/></linearGradient></defs>
+        <rect width="640" height="300" fill="url(#sk)"/>
+        <polyline points="0,150 60,138 110,146 170,118 230,128 290,96 350,110 410,80 470,92 530,62 600,70 640,50" fill="none" stroke="#1fb86a" stroke-width="3" opacity=".55"/>
+        <polyline points="0,190 70,186 130,170 190,178 250,160 310,168 370,150 430,158 490,140 560,146 640,128" fill="none" stroke="#f5c400" stroke-width="2" opacity=".35" stroke-dasharray="6 6"/>
+        <rect x="0" y="252" width="640" height="48" fill="#0a120e"/>
+        <g stroke="#3d5248" stroke-width="4"><line x1="0" y1="262" x2="640" y2="262"/><line x1="0" y1="272" x2="640" y2="272"/></g>
+        <g fill="#24352c"><rect x="10" y="262" width="10" height="12"/><rect x="60" y="262" width="10" height="12"/><rect x="110" y="262" width="10" height="12"/><rect x="160" y="262" width="10" height="12"/><rect x="210" y="262" width="10" height="12"/><rect x="260" y="262" width="10" height="12"/><rect x="310" y="262" width="10" height="12"/><rect x="360" y="262" width="10" height="12"/><rect x="410" y="262" width="10" height="12"/><rect x="460" y="262" width="10" height="12"/><rect x="510" y="262" width="10" height="12"/><rect x="560" y="262" width="10" height="12"/><rect x="610" y="262" width="10" height="12"/></g>
+        <!-- wagon VN -->
+        <g>
+          <rect x="70" y="168" width="200" height="78" rx="10" fill="#c8323a"/>
+          <rect x="70" y="168" width="200" height="16" rx="8" fill="#e5484d"/>
+          <rect x="90" y="192" width="44" height="30" rx="4" fill="#0e1813"/><rect x="146" y="192" width="44" height="30" rx="4" fill="#0e1813"/>
+          <path d="M226 198 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#f5c400"/>
+          <text x="170" y="240" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">VIỆT NAM</text>
+          <g fill="#0e1813"><circle class="wheel" cx="110" cy="252" r="14"/><circle class="wheel" cx="230" cy="252" r="14"/></g>
+          <g fill="none" stroke="#9fb2a8" stroke-width="3"><circle cx="110" cy="252" r="8"/><circle cx="230" cy="252" r="8"/></g>
+          <rect x="196" y="150" width="34" height="18" rx="4" fill="#1fb86a"/>
+          <text x="213" y="163" fill="#0e1813" font-size="10" font-weight="800" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">MÁY</text>
+        </g>
+        <rect x="270" y="222" width="34" height="8" fill="#9fb2a8"/>
+        <!-- locomotive US -->
+        <g>
+          <rect x="304" y="150" width="230" height="96" rx="12" fill="#2b6cb0"/>
+          <rect x="304" y="150" width="230" height="20" rx="10" fill="#5bb8f5"/>
+          <rect x="460" y="112" width="74" height="60" rx="8" fill="#245a93"/>
+          <rect x="474" y="124" width="46" height="30" rx="4" fill="#cfe9ff"/>
+          <rect x="350" y="118" width="26" height="34" fill="#245a93"/>
+          <circle class="puff" cx="363" cy="98" r="12" fill="#9fb2a8"/><circle class="puff" cx="345" cy="78" r="9" fill="#9fb2a8" style="animation-delay:.6s"/>
+          <path d="M534 214 l40 32 h-40z" fill="#245a93"/>
+          <text x="400" y="214" fill="#fff" font-size="22" font-weight="800" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">MỸ</text>
+          <g fill="#0e1813"><circle class="wheel" cx="350" cy="250" r="18"/><circle class="wheel" cx="420" cy="250" r="18"/><circle class="wheel" cx="490" cy="250" r="18"/></g>
+          <g fill="none" stroke="#9fb2a8" stroke-width="3"><circle cx="350" cy="250" r="10"/><circle cx="420" cy="250" r="10"/><circle cx="490" cy="250" r="10"/></g>
+        </g>
+        <text x="420" y="40" fill="#eef4f0" font-size="15" font-weight="700" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">Đầu tàu kéo mạnh, toa tàu vẫn có máy riêng</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="bar band" style="padding-block:10px">
+  <div class="wrap">
+    <div class="btns">
+      <button id="prev" aria-label="Slide trước">← Trước</button>
+      <button id="next" aria-label="Slide sau">Sau →</button>
+      <span class="count" id="count" style="align-self:center">1 / 16</span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <button id="mode" aria-pressed="false">Xem toàn bộ kịch bản</button>
+  </div>
+</nav>
+
+<main class="band">
+  <div class="wrap">
+    <div class="deck" id="deck" tabindex="0" aria-label="Các slide"></div>
+  </div>
+</main>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Nguồn dữ liệu và cách đọc số liệu</h2>
+    <p class="note">Số liệu trong kịch bản là số sơ bộ, lấy từ báo cáo và tin tức công bố đến ngày 02/12/2026. Khi các nguồn lệch nhau, kịch bản ghi khoảng hoặc ghi rõ nguồn. Trước khi thu âm, người làm video nên kiểm tra lại các con số đánh dấu “cần cập nhật”, đặc biệt là quyết định của Fed ngày 9/12/2026 (giờ Mỹ, tức rạng sáng 10/12 giờ Việt Nam) và số liệu xuất nhập khẩu 11 tháng của Cục Thống kê. Nội dung chỉ nhằm giải thích kiến thức, không phải khuyến nghị mua hoặc bán cổ phiếu nào.</p>
+    <ol class="src">
+      <li>Fed, thông cáo FOMC 16/9/2026 (tăng lãi suất lên 3,75–4,00%): <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">federalreserve.gov</a></li>
+      <li>Biên bản họp FOMC 27–28/10/2026, công bố 18/11: <a href="https://admiralmarkets.com/analytics/traders-blog/fomc-minutes-november-2026">Admiral Markets</a>; lịch họp: <a href="https://economyandmarkets.org/policy/fed-meeting-schedule">economyandmarkets.org</a></li>
+      <li>Phân tích quyết định tháng 9: <a href="https://www.mufgresearch.com/rates/september-2026-fomc-recap/">MUFG Research</a>, <a href="https://am.jpmorgan.com/sg/en/asset-management/adv/insights/portfolio-insights/fixed-income/fixed-income-perspectives/fomc-statement-september-2026/">J.P. Morgan AM</a></li>
+      <li>S&amp;P 500 tháng 11/2026: <a href="https://get.ycharts.com/resources/blog/monthly-market-wrap/">YCharts</a>, <a href="https://www.advisorperspectives.com/dshort/updates/2026/11/30/moving-averages-of-the-ivy-portfolio-and-s-p-500-november-2026">Advisor Perspectives</a></li>
+      <li>Chỉ số USD (DXY): <a href="https://www.investing.com/indices/usdollar-historical-data">Investing.com</a></li>
+      <li>VN-Index và khối ngoại tháng 11: <a href="https://index.vn/tin-tuc/khoi-ngoai-tiep-tuc-ban-rong-hon-11-400-ty-dong-trong-thang-11">Index.vn</a>, <a href="https://baomoi.com/tcbs-neu-4-kich-ban-dong-von-ngoai-tren-thi-truong-chung-khoan-c56660879.epi">TCBS qua Báo Mới</a>, <a href="https://vietstock.vn/2026/11/nhip-dap-thi-truong-3011-vn-index-tiep-tuc-giang-co-tai-moc-1650-diem-khoi-ngoai-xa-manh-nhom-bluechip-1636-1519014.htm">Vietstock 30/11</a>, <a href="https://vietbao.vn/khoi-ngoai-ban-rong-ky-luc-chuyen-gia-ky-vong-dao-chieu-nho-cai-cach-va-fdi-617567.html">Vietbao</a></li>
+      <li>FTSE Russell nâng hạng Việt Nam: <a href="https://vietstock.vn/2026/04/nong-viet-nam-chinh-thuc-duoc-ftse-russell-nang-hang-len-thi-truong-moi-noi-830-1424591.htm">Vietstock</a>, <a href="https://stockbiz.vn/tin-tuc/nang-hang-thi-truong-co-du-suc-dao-chieu-dong-von-ngoai/40954355">Stockbiz</a></li>
+      <li>Tỷ giá tháng 11/2026: <a href="https://vietstock.vn/2026/11/ty-gia-trung-tam-usdvnd-len-cao-ky-luc-757-1517547.htm">Vietstock</a>, <a href="https://vneconomy.vn/chenh-lech-gia-usd-giua-thi-truong-tu-do-va-ngan-hang-noi-rong-trong-thang-11.htm">VnEconomy</a></li>
+      <li>Xuất nhập khẩu 10 tháng 2026: <a href="https://www.vietnamplus.vn/kim-ngach-xuat-nhap-khau-trong-10-thang-tang-323-vuot-moc-1000-ty-usd-post1145058.vnp">VietnamPlus</a>, <a href="https://vtv.vn/viet-nam-xuat-sieu-hon-73-ty-usd-trong-thang-10-100261103121248098.htm">VTV</a></li>
+      <li>Đề xuất thuế Mục 301 của Mỹ: <a href="https://www.vietnamplus.vn/bo-cong-thuong-thong-tin-ve-de-xuat-thue-35-cua-hoa-ky-voi-hang-viet-post1150738.vnp">VietnamPlus</a>, <a href="https://tienphong.vn/bo-cong-thuong-noi-gi-viec-my-de-xuat-ap-thue-bo-sung-toi-35-voi-hang-viet-post1897565.tpo">Tiền Phong</a>, <a href="https://forbes.vn/my-thue-quan-viet-nam/">Forbes Việt Nam</a></li>
+      <li>Giá dầu: <a href="https://www.cnbc.com/2026/11/27/brent-oil-wti-hormuz-middle-east.html">CNBC 27/11</a>, <a href="https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf">EIA STEO tháng 11/2026</a></li>
+      <li>Trung Quốc: <a href="https://www.stats.gov.cn/english/PressRelease/202612/t20261201_1965979.html">Cục Thống kê Quốc gia Trung Quốc (PMI tháng 11)</a>, <a href="https://www.cnbc.com/2026/11/16/china-retail-sales-october-industrial-output-investment.html">CNBC 16/11</a></li>
+      <li>Lãi suất ngân hàng trong nước: <a href="https://nguoiquansat.vn/toan-bo-46-46-ngan-hang-da-dieu-chinh-giam-lai-suat-326243.html">Người Quan Sát</a>, <a href="https://vneconomy.vn/tien-van-duoc-bom-rong-ty-gia-usd-vnd-bat-dau-nhich-nhe.htm">VnEconomy</a></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+{
+const F='<span class="tag t-fact">Dữ kiện</span>',R='<span class="tag t-read">Diễn giải</span>',S='<span class="tag t-scen">Kịch bản</span>';
+const slides=[
+{t:'Chuyện bên kia đại dương',d:'~20 giây',
+screen:`<h3>Mỹ, Trung Quốc, giá dầu… liên quan gì đến VN-Index?</h3>
+<ul><li>Đêm qua chứng khoán Mỹ giảm, sáng nay bảng điện Việt Nam đỏ?</li><li>Có lúc đúng, có lúc không</li><li>Hôm nay: hiểu <span class="ref">các “đường ống”</span> nối thế giới với Việt Nam</li></ul>
+<small>VN-Index = chỉ số đo giá chung của các cổ phiếu trên sàn HOSE (TP.HCM)</small>`,
+say:`<p>Bạn đã bao giờ thấy chuyện này chưa: tối qua Mỹ có tin xấu, sáng nay mở app chứng khoán thì thấy bảng điện đỏ rực? Rồi có hôm Mỹ giảm mạnh mà Việt Nam vẫn xanh, chẳng ảnh hưởng gì.</p>
+<p>Trước tiên, VN-Index là gì? Đó là con số đại diện cho giá chung của các cổ phiếu niêm yết trên Sở Giao dịch Chứng khoán TP.HCM. Giống như điểm trung bình của cả lớp: điểm trung bình tăng không có nghĩa bạn nào cũng được điểm cao.</p>
+<p>Trong vài phút tới, mình sẽ cùng xem chuyện ở Mỹ, ở Trung Quốc, giá dầu hay đồng đô la đi theo những con đường nào để chạm tới Việt Nam. Và quan trọng hơn: vì sao không phải lúc nào nó cũng chạm tới.</p>`,
+edit:'Mở bằng cảnh màn hình điện thoại: bảng điện chuyển từ xanh sang đỏ. Cắt sang quả địa cầu với các mũi tên chạy về Việt Nam.'},
+{t:'Bản đồ sáu con đường',d:'~25 giây',
+screen:`<h3>Thế giới chạm đến Việt Nam qua 6 con đường</h3>
+<div class="cols">
+<div class="box"><h4 class="sk">1. Tâm lý</h4>Mỹ biến động → nhà đầu tư lo hoặc mừng</div>
+<div class="box"><h4 class="sk">2. Lãi suất</h4>Fed đổi “giá thuê tiền” toàn cầu</div>
+<div class="box"><h4 class="sk">3. Dòng vốn</h4>Tiền nước ngoài vào hay rút</div>
+<div class="box"><h4 class="ref">4. Trung Quốc</h4>Bạn hàng, nhà cung cấp, đối thủ</div>
+<div class="box"><h4 class="ref">5. Giá dầu</h4>Chi phí, lạm phát, lợi nhuận</div>
+<div class="box"><h4 class="ref">6. Xuất khẩu, tỷ giá</h4>Đơn hàng và giá đổi tiền</div>
+</div>
+<small>Các con đường đan vào nhau, không chạy riêng lẻ</small>`,
+say:`<p>Hãy hình dung nền kinh tế Việt Nam như một ngôi nhà được nối với thế giới bằng sáu đường ống.</p>
+<p>Đường ống thứ nhất là tâm lý: thị trường lớn biến động thì nhà đầu tư khắp nơi đều để ý. Thứ hai là lãi suất, mà người điều khiển van lớn nhất là Fed, ngân hàng trung ương Mỹ. Thứ ba là dòng vốn, tức tiền của nhà đầu tư nước ngoài chảy vào hay chảy ra. Ba đường còn lại liên quan trực tiếp đến chuyện làm ăn: Trung Quốc, giá dầu, và xuất nhập khẩu cùng tỷ giá.</p>
+<p>Ba đường đầu ảnh hưởng chủ yếu đến tiền và tâm lý trên sàn. Ba đường sau ảnh hưởng đến doanh thu, chi phí và lợi nhuận thật của doanh nghiệp. Chúng thường đan vào nhau. Mình bắt đầu với “ông lớn” nhất: nước Mỹ.</p>`,
+edit:'Sơ đồ: ngôi nhà Việt Nam ở giữa, 6 ống nối ra ngoài, mỗi ống sáng lên lần lượt khi được nhắc tên. 3 ống tiền/tâm lý màu xanh dương, 3 ống kinh doanh màu vàng.'},
+{t:'Mỹ: đầu tàu của thị trường',d:'~25 giây',
+screen:`<h3>Mỹ là “đầu kéo”, Việt Nam là toa tàu có máy riêng</h3>
+<ul><li>Thị trường chứng khoán lớn nhất thế giới</li><li>Đồng USD dùng trong phần lớn giao dịch quốc tế</li><li>Mỹ là thị trường mua hàng lớn nhất của Việt Nam</li></ul>
+<div class="box">${F} S&amp;P 500 giảm khoảng <span class="dn">3,1%</span> trong tháng 11/2026, tháng giảm thứ 3 liên tiếp</div>
+<small>S&amp;P 500 = chỉ số theo dõi 500 công ty lớn của Mỹ</small>`,
+say:`<p>Vì sao người ta hay gọi Mỹ là “anh cả” hay “đầu tàu”? Vì đây là thị trường chứng khoán lớn nhất thế giới, đồng đô la Mỹ được dùng để thanh toán phần lớn giao dịch quốc tế, và các quỹ đầu tư lớn nhất cũng nằm ở đây. Khi Mỹ hắt hơi, nhà đầu tư khắp nơi đều quay sang nhìn.</p>
+<p>Nhưng hình ảnh chính xác hơn là: Việt Nam là một toa tàu có gắn máy riêng. Đầu tàu có thể kéo nhanh hoặc phanh gấp, toa tàu bị giật theo, nhưng toa tàu vẫn có động cơ riêng là kinh tế trong nước, lợi nhuận doanh nghiệp và chính sách của Việt Nam. [Đã có nhiều giai đoạn Mỹ tăng mà Việt Nam giảm, và ngược lại.]</p>
+<p>Ví dụ gần nhất: chỉ số S&amp;P 500 của Mỹ giảm khoảng 3% trong tháng 11 năm 2026, và VN-Index cũng giảm trong cùng tháng. Nhưng giảm cùng lúc chưa chắc là do Mỹ kéo xuống. Việt Nam tháng này còn có câu chuyện thuế quan và khối ngoại bán ra, sẽ nói ở phần sau. Còn bây giờ, câu hỏi là: điều gì khiến chính thị trường Mỹ biến động? Một trong những thủ phạm lớn nhất là Fed.</p>`,
+edit:'Dùng hình đầu tàu Mỹ kéo toa Việt Nam (như ảnh bìa). Khi nói “toa tàu có máy riêng”, zoom vào cục máy màu xanh trên toa.'},
+{t:'Fed và “giá thuê tiền”',d:'~30 giây',
+screen:`<h3>Lãi suất = giá thuê tiền</h3>
+<div class="chain">
+<div><b>Fed</b><span>Ngân hàng trung ương Mỹ, quyết định mức lãi suất cơ bản của Mỹ</span></div>
+<div><b>↑</b><span>Lãi suất tăng: thuê tiền đắt hơn, gửi tiền lời hơn</span></div>
+<div><b>↓</b><span>Lãi suất giảm: thuê tiền rẻ hơn, tiền dễ đi tìm cơ hội rủi ro hơn</span></div>
+</div>
+<small>Nhiệm vụ chính của Fed: giữ giá cả ổn định (lạm phát quanh 2%) và việc làm tốt</small>`,
+say:`<p>Fed là Cục Dự trữ Liên bang Mỹ, tức ngân hàng trung ương của nước Mỹ. Một trong những việc quan trọng nhất của Fed là quyết định lãi suất cơ bản của Mỹ.</p>
+<p>Lãi suất là gì? Hãy coi nó là giá thuê tiền. Bạn đi vay tiền thì trả tiền thuê, đó là lãi vay. Bạn gửi tiết kiệm thì ngân hàng thuê tiền của bạn và trả lãi cho bạn. Khi giá thuê tiền tăng, doanh nghiệp vay đắt hơn, người dân ngại vay mua nhà mua xe, còn người có tiền thấy gửi ngân hàng cũng đủ lời, không cần mạo hiểm.</p>
+<p>Fed tăng lãi suất thường là để hạ nhiệt giá cả. Lạm phát, nghĩa là giá cả hàng hóa tăng chung, mà cao quá thì Fed “ghìm cương” bằng cách làm tiền đắt lên. Ngược lại, khi kinh tế yếu, Fed có thể hạ lãi suất để tiền rẻ hơn, kích thích chi tiêu. Vậy chuyện này đi đến Việt Nam bằng cách nào? Mình xem chuỗi tác động ngay sau đây.</p>`,
+edit:'Hình ảnh: một tấm biển “Cho thuê tiền” với con số lãi suất lật lên, lật xuống. Logo chữ “Fed” đơn giản, không dùng logo chính thức.'},
+{t:'Phân tích sâu 1: Fed đi đến VN-Index',d:'~45 giây',
+screen:`<h3>Fed thay đổi lãi suất → VN-Index có thể phản ứng ra sao?</h3>
+<div class="chain">
+<div><b>1</b><span><span class="sk">Thế giới:</span> Fed tăng lãi suất hoặc phát tín hiệu sẽ tăng</span></div>
+<div><b>2</b><span><span class="sk">Tiền:</span> gửi tiền ở Mỹ lời hơn → USD dễ mạnh lên → một phần vốn rời thị trường mới nổi</span></div>
+<div><b>3</b><span><span class="sk">Doanh nghiệp VN:</span> tỷ giá chịu áp lực; khó hạ lãi suất trong nước; DN vay USD trả nợ đắt hơn</span></div>
+<div><b>4</b><span><span class="sk">VN-Index:</span> tâm lý thận trọng, khối ngoại có thể bán ra; tác động không đều giữa các ngành</span></div>
+</div>
+<div class="box">${F} Fed tăng 0,25 điểm % lên <span class="ref">3,75–4,00%</span> ngày 16/9/2026, giữ nguyên tháng 10. Biên bản công bố 18/11 nghiêng về khả năng tăng tiếp. Họp tiếp theo: <span class="ref">8–9/12/2026</span> <small>(cần cập nhật)</small></div>`,
+say:`<p>Giờ mình đi từng mắt xích. Mắt xích một: Fed tăng lãi suất, hoặc chỉ cần nói “có thể sẽ tăng”. Thực tế, thị trường phản ứng với kỳ vọng nhiều khi còn mạnh hơn với quyết định.</p>
+<p>Mắt xích hai: gửi tiền vào trái phiếu hay ngân hàng Mỹ trở nên lời hơn và rất an toàn. Như nước chảy chỗ trũng, một phần tiền đầu tư sẽ rời các thị trường được xem là rủi ro hơn, như các thị trường mới nổi, để quay về Mỹ. Nhu cầu đô la tăng, đồng USD dễ mạnh lên.</p>
+<p>Mắt xích ba: USD mạnh thì tỷ giá ở Việt Nam chịu áp lực. Ngân hàng Nhà nước khó hạ lãi suất trong nước quá sâu, vì sợ tiền đồng mất giá thêm. Doanh nghiệp vay nợ bằng USD phải trả nhiều tiền đồng hơn.</p>
+<p>Mắt xích bốn: VN-Index. Tâm lý nhà đầu tư thận trọng hơn, khối ngoại có thể bán ra. Nhưng mức độ khác nhau theo ngành: doanh nghiệp nợ USD nhiều và ngành nhạy với lãi suất như bất động sản, chứng khoán thường bị chú ý nhiều hơn; doanh nghiệp xuất khẩu thu USD có thể lại được an ủi phần nào.</p>
+<p>Còn hiện tại thì sao? Tháng 9 năm 2026, Fed đã tăng lãi suất lần đầu kể từ năm 2023, lên khoảng 3,75 đến 4%, với lý do lạm phát còn cao, một phần vì giá năng lượng tăng. Tháng 10, Fed giữ nguyên. Biên bản họp công bố ngày 18/11 cho thấy nhiều thành viên nghiêng về việc tăng thêm. Đó là dữ kiện. Còn tháng 12 Fed có tăng hay không thì chưa ai biết chắc. Và điều cần nhớ: chuỗi này có thể yếu đi nếu Fed bất ngờ ôn hòa, nếu thị trường đã “tính trước” chuyện tăng lãi suất vào giá, hoặc nếu tin tốt trong nước đủ mạnh để lấn át.</p>`,
+edit:'Bốn mắt xích hiện lần lượt như domino. Khi nói “hiện tại”, chèn hộp dữ kiện có ngày tháng rõ ràng. Nếu video phát hành sau 10/12/2026, thay câu về cuộc họp tháng 12 bằng kết quả thật.'},
+{t:'Khối ngoại và quỹ ETF',d:'~30 giây',
+screen:`<h3>Khối ngoại và ETF: ai đang mua bán cùng bạn?</h3>
+<div class="cols">
+<div class="box"><h4 class="sk">Khối ngoại</h4>Nhà đầu tư nước ngoài: quỹ, tổ chức, cá nhân</div>
+<div class="box"><h4 class="sk">Quỹ ETF</h4>Một “giỏ hàng” gom sẵn nhiều cổ phiếu, mua theo bộ chỉ số</div>
+</div>
+<ul><li><span class="up">Mua ròng</span>: mua nhiều hơn bán</li><li><span class="dn">Bán ròng</span>: bán nhiều hơn mua</li></ul>
+<small>Quỹ chủ động: người quản lý tự chọn cổ phiếu. Quỹ thụ động (ETF): mua theo danh sách của chỉ số.</small>`,
+say:`<p>Đường ống thứ ba là dòng vốn ngoại. “Khối ngoại” là cách gọi chung các nhà đầu tư nước ngoài mua bán trên sàn Việt Nam: quỹ đầu tư, ngân hàng, tổ chức, cả cá nhân.</p>
+<p>Trong đó có một loại đặc biệt là quỹ ETF. Hãy hình dung ETF như một giỏ hàng đóng gói sẵn: thay vì chọn từng món, bạn mua cả giỏ gồm nhiều cổ phiếu, theo đúng một danh sách gọi là bộ chỉ số. Trong thực tế, khi tiền đổ vào quỹ ETF, quỹ phải mua thêm các cổ phiếu trong giỏ; khi tiền rút ra, quỹ phải bán bớt, gần như tự động, không cân nhắc doanh nghiệp đó tốt hay xấu.</p>
+<p>Hai từ bạn sẽ nghe hằng ngày là “mua ròng” và “bán ròng”. Mua ròng nghĩa là trong ngày khối ngoại mua nhiều hơn bán. Bán ròng là ngược lại. Vậy tiền ngoại vào ra thì ảnh hưởng gì đến giá? Mình phân tích kỹ ở slide tiếp theo.</p>`,
+edit:'Hình giỏ hàng chứa các khối cổ phiếu (không ghi mã cụ thể). Mũi tên tiền chảy vào giỏ thì giỏ đầy thêm; tiền rút thì các khối rơi ra.'},
+{t:'Phân tích sâu 2: dòng vốn ngoại',d:'~45 giây',
+screen:`<h3>Tiền ngoại vào hay ra → cung cầu và tâm lý</h3>
+<div class="chain">
+<div><b>1</b><span><span class="sk">Thế giới:</span> lãi suất Mỹ, USD, rủi ro toàn cầu, thay đổi chỉ số (nâng hạng)</span></div>
+<div><b>2</b><span><span class="sk">Tiền:</span> quỹ phân bổ lại → mua hoặc bán cổ phiếu Việt Nam</span></div>
+<div><b>3</b><span><span class="sk">Doanh nghiệp:</span> cổ phiếu vốn hóa lớn trong rổ chịu tác động nhiều nhất</span></div>
+<div><b>4</b><span><span class="sk">VN-Index:</span> nhóm lớn chiếm tỷ trọng cao → chỉ số dễ bị kéo theo</span></div>
+</div>
+<div class="cols">
+<div class="box">${F}<div class="big dn">~10–11 nghìn tỷ</div>khối ngoại bán ròng tháng 11/2026</div>
+<div class="box">${F}<div class="big ref">~1.653</div>điểm VN-Index cuối tháng 11, giảm khoảng 89 điểm so với cuối tháng 10</div>
+</div>`,
+say:`<p>Giá cổ phiếu, xét cho cùng, do cung và cầu quyết định. Khi một nhóm lớn liên tục bán, người mua phải đủ nhiều thì giá mới đứng được.</p>
+<p>Mắt xích một: một điều gì đó thay đổi trên thế giới. Lãi suất Mỹ tăng, đồng USD mạnh, rủi ro toàn cầu tăng, hoặc Việt Nam được xếp hạng lại trong các bộ chỉ số. Mắt xích hai: các quỹ phân bổ lại tiền, bán bớt hoặc mua thêm cổ phiếu Việt Nam. Mắt xích ba: cổ phiếu chịu tác động nhiều nhất thường là các doanh nghiệp lớn, thanh khoản cao, nằm trong giỏ của quỹ. Mắt xích bốn: vì nhóm này chiếm tỷ trọng lớn trong VN-Index, chỉ số dễ bị kéo theo, và nhà đầu tư trong nước nhìn vào đó mà lo lắng hoặc hào hứng.</p>
+<p>Dữ kiện hiện tại: tháng 11 năm 2026, khối ngoại bán ròng khoảng 10 đến 11 nghìn tỷ đồng, tùy nguồn thống kê, tập trung ở nhóm ngân hàng và cổ phiếu lớn. VN-Index kết thúc tháng quanh 1.653 điểm, giảm khoảng 89 điểm. [Lũy kế 11 tháng, khối ngoại đã bán ròng khoảng 127 đến 129 nghìn tỷ đồng.]</p>
+<p>Điểm đáng chú ý: tháng 9 năm 2026, Việt Nam đã chính thức được FTSE Russell nâng lên nhóm thị trường mới nổi thứ cấp. Các công ty chứng khoán từng ước tính dòng tiền ETF theo bộ chỉ số có thể vào khoảng 1,5 đến 1,7 tỷ USD, giải ngân qua nhiều đợt đến 2027. Nhưng thực tế đến nay, dòng tiền chủ động vẫn bán ra nhiều hơn. Bài học: một tin tốt về dài hạn chưa chắc lấn át được áp lực ngắn hạn, và dòng tiền ngoại có thể đổi chiều khi lãi suất Mỹ hay tỷ giá thay đổi.</p>`,
+edit:'Biểu đồ cột đơn giản: mua ròng (xanh) và bán ròng (đỏ) theo tháng, chỉ minh họa xu hướng, không cần đủ số. Hai con số lớn hiện ra kèm nhãn “Dữ kiện, tháng 11/2026”.'},
+{t:'Trung Quốc: hàng xóm khổng lồ',d:'~35 giây',
+screen:`<h3>Trung Quốc: vừa là khách, vừa là nhà cung cấp, vừa là đối thủ</h3>
+<div class="cols">
+<div class="box"><h4 class="up">Khách hàng</h4>Mua nông sản, thủy sản, linh kiện của Việt Nam</div>
+<div class="box"><h4 class="ref">Nhà cung cấp</h4>Nguồn nhập khẩu lớn nhất: máy móc, nguyên liệu</div>
+<div class="box"><h4 class="dn">Đối thủ</h4>Thép, hóa chất giá rẻ cạnh tranh với hàng Việt</div>
+</div>
+<div class="box">${F} PMI sản xuất tháng 11/2026 của Trung Quốc: <span class="ref">49,4</span> (dưới 50 tháng thứ hai). Bán lẻ tháng 10 chỉ tăng 0,4%. Bất động sản suy yếu năm thứ năm.</div>
+<small>PMI: khảo sát giám đốc mua hàng. Trên 50 là mở rộng, dưới 50 là thu hẹp.</small>`,
+say:`<p>Trung Quốc là hàng xóm khổng lồ, và mối quan hệ có ba mặt. Thứ nhất, họ là khách hàng: mua trái cây, thủy sản, cao su, linh kiện điện tử của Việt Nam. Thứ hai, họ là nhà cung cấp: Việt Nam nhập khẩu từ Trung Quốc nhiều nhất, từ máy móc đến vải, nguyên liệu nhựa, thép. Thứ ba, họ là đối thủ: khi trong nước Trung Quốc ế ẩm, hàng giá rẻ như thép có thể tràn ra thị trường khác, cạnh tranh với hàng Việt.</p>
+<p>Hiện tại, kinh tế Trung Quốc đang chậm. Chỉ số PMI sản xuất tháng 11, một khảo sát hỏi các giám đốc mua hàng xem họ đang mở rộng hay thu hẹp, ở mức 49,4, dưới ngưỡng 50 tháng thứ hai liên tiếp. Bán lẻ tháng 10 gần như đứng yên, và thị trường bất động sản đã suy yếu nhiều năm, khiến người dân chi tiêu dè dặt.</p>
+<p>Với Việt Nam, điều này có thể có hai mặt. Bất lợi cho doanh nghiệp bán hàng sang Trung Quốc hoặc cạnh tranh với hàng Trung Quốc, như thép. Nhưng có thể có lợi cho doanh nghiệp nhập nguyên liệu, vì giá đầu vào rẻ hơn. Và nếu Trung Quốc tung gói kích thích lớn, bức tranh có thể đổi khác. Nhắc đến nguyên liệu đầu vào, không thể không nói đến một thứ ai cũng dùng: dầu.</p>`,
+edit:'Ba ô màu cho ba vai trò. Có thể dùng hình container hàng đi hai chiều qua biên giới. Không dùng hình ảnh mang tính chính trị.'},
+{t:'Giá dầu: con dao hai lưỡi',d:'~35 giây',
+screen:`<h3>Giá dầu: người khóc, người cười</h3>
+<div class="cols">
+<div class="box"><h4 class="dn">Dầu tăng, thường bất lợi</h4>Hàng không, vận tải, logistics, nhựa, phân bón dùng khí… chi phí tăng</div>
+<div class="box"><h4 class="up">Dầu tăng, có thể có lợi</h4>Khai thác dầu khí, dịch vụ dầu khí, kinh doanh xăng dầu tùy giai đoạn</div>
+</div>
+<div class="chain"><div><b>→</b><span>Dầu tăng → xăng, cước vận chuyển tăng → giá cả chung tăng (lạm phát) → ngân hàng trung ương ngại hạ lãi suất</span></div></div>
+<div class="box">${F} Brent bình quân khoảng 124 USD/thùng tháng 10 (EIA), giảm khoảng 20% trong tháng 11, quanh <span class="ref">95 USD</span> ngày 27/11/2026</div>`,
+say:`<p>Giá dầu tăng giống như xăng xe của cả nền kinh tế đắt lên. Bạn đi làm tốn tiền xăng hơn; doanh nghiệp vận tải, hãng hàng không, công ty logistics tốn chi phí nhiên liệu hơn. Rồi chi phí đó dồn vào giá hàng hóa, khiến giá cả chung tăng, tức là lạm phát. Mà lạm phát cao thì Fed, và cả Ngân hàng Nhà nước, khó hạ lãi suất. Bạn thấy không, các đường ống bắt đầu nối với nhau.</p>
+<p>Nhưng dầu tăng không phải tin xấu với tất cả. Doanh nghiệp khai thác và dịch vụ dầu khí có thể bán được giá tốt hơn. Doanh nghiệp kinh doanh xăng dầu thì phức tạp hơn, vì có giai đoạn lãi nhờ hàng tồn kho tăng giá, có giai đoạn lỗ khi giá quay đầu.</p>
+<p>Năm 2026 là ví dụ rõ: căng thẳng ở Trung Đông đẩy giá dầu Brent, giá dầu tham chiếu thế giới, lên bình quân khoảng 124 đô một thùng trong tháng 10, rồi giảm khoảng 20% trong tháng 11, về quanh 95 đô. Giá dầu lên xuống mạnh như vậy làm kế hoạch kinh doanh khó lường hơn. Tác động có thể đổi chiều nhanh nếu tình hình địa chính trị thay đổi, hoặc nếu các nước sản xuất dầu tăng giảm sản lượng.</p>`,
+edit:'Màn hình chia đôi: bên trái cây xăng có giá nhảy lên và máy bay, xe tải (màu đỏ); bên phải giàn khoan dầu (màu xanh). Mũi tên dưới cùng nối sang chữ “lạm phát”.'},
+{t:'Xuất nhập khẩu: nền kinh tế mở',d:'~35 giây',
+screen:`<h3>Việt Nam bán hàng cho thế giới, và mua nguyên liệu từ thế giới</h3>
+<div class="cols">
+<div class="box">${F}<div class="big up">499 tỷ USD</div>xuất khẩu 10 tháng 2026, tăng 27,5%</div>
+<div class="box">${F}<div class="big ref">159 tỷ USD</div>xuất sang Mỹ, thị trường mua lớn nhất</div>
+</div>
+<div class="box">${F} 25/11/2026: Mỹ <b>đề xuất</b> thuế bổ sung tới <span class="dn">35%</span> với hàng Việt (điều tra Mục 301), có thể giảm còn 20% nếu đạt thỏa thuận. <b>Chưa có hiệu lực.</b></div>`,
+say:`<p>Việt Nam là một nền kinh tế rất mở: mua nguyên liệu từ nước ngoài, gia công, sản xuất rồi bán đi khắp thế giới. Mười tháng đầu năm 2026, xuất khẩu đạt khoảng 499 tỷ đô la, tăng hơn 27%. Mỹ là khách hàng lớn nhất, mua khoảng 159 tỷ đô. Cùng thời gian, nhập khẩu tăng còn nhanh hơn, chủ yếu là máy móc, linh kiện để sản xuất.</p>
+<p>Vì thế, khi người tiêu dùng Mỹ hay châu Âu thắt lưng buộc bụng, đơn hàng dệt may, đồ gỗ, thủy sản, điện tử của Việt Nam có thể giảm. Khi cước tàu biển tăng, chi phí của doanh nghiệp xuất khẩu tăng. Và khi một nước mua hàng thay đổi thuế nhập khẩu, cuộc chơi có thể thay đổi rất nhanh.</p>
+<p>Đó chính là câu chuyện cuối tháng 11: ngày 25/11, Văn phòng Đại diện Thương mại Mỹ công bố kết luận sơ bộ, đề xuất áp thuế bổ sung tới 35% với hàng Việt Nam, có thể giảm còn 20% nếu hai nước đạt thỏa thuận thương mại. Đây mới là đề xuất, chưa có hiệu lực, còn tham vấn và điều trần, và có hơn hai nghìn dòng hàng được miễn trừ. Nhiều bài báo ghi nhận khối ngoại bán mạnh trong nửa cuối tháng 11 cùng lúc với tin này, dù khó tách bạch bao nhiêu phần là do riêng nó. Đơn hàng xuất khẩu được thanh toán bằng USD, nên câu chuyện tiếp theo là tỷ giá.</p>`,
+edit:'Hình tàu container rời cảng, mũi tên sang bản đồ đơn giản các thị trường. Hộp tin thuế quan cần chữ “ĐỀ XUẤT – CHƯA HIỆU LỰC” thật rõ. Cập nhật số xuất khẩu 11 tháng khi Cục Thống kê công bố đầu tháng 12.'},
+{t:'Tỷ giá: giá đổi tiền',d:'~30 giây',
+screen:`<h3>Tỷ giá = giá đổi tiền</h3>
+<div class="chain">
+<div><b>$</b><span>1 USD đổi được bao nhiêu đồng Việt Nam</span></div>
+<div><b>↑</b><span>USD mạnh lên: cần nhiều đồng hơn để mua 1 USD</span></div>
+</div>
+<div class="cols">
+<div class="box"><h4 class="up">Thường có lợi</h4>DN xuất khẩu thu USD, chi phí bằng tiền đồng</div>
+<div class="box"><h4 class="dn">Thường bất lợi</h4>DN nhập nguyên liệu, DN vay nợ USD, nhà đầu tư ngoại</div>
+</div>
+<div class="box">${F} Tỷ giá trung tâm 30/11/2026: <span class="ref">25.682</span> đồng/USD, tăng 2,23% từ đầu năm. Chỉ số USD (DXY) tăng từ khoảng 101,9 lên 104,4 trong tháng 11.</div>`,
+say:`<p>Tỷ giá đơn giản là giá đổi tiền: một đô la Mỹ đổi được bao nhiêu đồng Việt Nam. Khi USD mạnh lên, bạn cần nhiều tiền đồng hơn để mua một đô.</p>
+<p>Ai vui, ai buồn? Doanh nghiệp xuất khẩu bán hàng thu đô nhưng trả lương, trả chi phí bằng tiền đồng, khi đổi ra được nhiều tiền đồng hơn, nên thường có lợi. Ngược lại, doanh nghiệp phải nhập nguyên liệu hay vay nợ bằng đô sẽ chịu chi phí cao hơn. Ví dụ, một công ty vay một triệu đô, nếu tỷ giá tăng 3%, thì khoản nợ quy ra tiền đồng tự nhiên phình thêm khoảng 3%, dù chẳng vay thêm đồng nào.</p>
+<p>Với nhà đầu tư nước ngoài, tỷ giá còn quan trọng hơn: họ tính lời lỗ bằng đô la. Nếu cổ phiếu tăng 5% mà tiền đồng mất giá 3%, thì họ chỉ còn lời khoảng 2%.</p>
+<p>Hiện tại, tỷ giá trung tâm do Ngân hàng Nhà nước công bố ngày 30/11 ở mức 25.682 đồng một đô, tăng khoảng 2,2% từ đầu năm và từng lập đỉnh cao trong tháng 11. Chỉ số đo sức mạnh của đồng USD so với các đồng tiền lớn cũng tăng trong tháng 11. Giờ hãy ghép xuất nhập khẩu và tỷ giá lại với nhau.</p>`,
+edit:'Hình quầy đổi tiền với bảng tỷ giá nhảy số. Hai cột: “người vui” (xanh) và “người lo” (đỏ). Ví dụ khoản nợ 1 triệu USD có thể vẽ bằng một quả bóng phồng lên.'},
+{t:'Phân tích sâu 3: xuất nhập khẩu và tỷ giá',d:'~45 giây',
+screen:`<h3>Đơn hàng và tỷ giá → lợi nhuận doanh nghiệp</h3>
+<div class="chain">
+<div><b>1</b><span><span class="sk">Thế giới:</span> sức mua Mỹ, châu Âu; thuế quan; USD mạnh hay yếu</span></div>
+<div><b>2</b><span><span class="sk">Kinh doanh:</span> đơn hàng tăng hoặc giảm; giá bán, giá nguyên liệu, cước tàu thay đổi</span></div>
+<div><b>3</b><span><span class="sk">Doanh nghiệp VN:</span> DN xuất khẩu, DN nhập khẩu, DN nợ USD, khu công nghiệp, cảng biển… mỗi nhóm một khác</span></div>
+<div><b>4</b><span><span class="sk">VN-Index:</span> tâm lý phản ứng ngay với tin; lợi nhuận thật lộ ra sau 1–2 quý trong báo cáo tài chính</span></div>
+</div>
+<small>${R} Tỷ giá tăng giúp DN xuất khẩu, nhưng nếu đơn hàng đồng thời giảm vì thuế quan, lợi ích có thể bị xóa mất</small>`,
+say:`<p>Đây là nhóm yếu tố thứ ba cần theo dõi kỹ, vì nó đi thẳng vào túi tiền doanh nghiệp.</p>
+<p>Mắt xích một: điều gì thay đổi trên thế giới? Người Mỹ chi tiêu nhiều hay ít, thuế nhập khẩu của Mỹ ra sao, đồng USD mạnh hay yếu. Mắt xích hai: hoạt động kinh doanh phản ứng. Đơn hàng có thể tăng, có thể bị hoãn; khách hàng có thể đòi giảm giá để bù thuế; giá nguyên liệu và cước vận chuyển thay đổi.</p>
+<p>Mắt xích ba: mỗi doanh nghiệp chịu một kiểu. Doanh nghiệp xuất khẩu dệt may, đồ gỗ, thủy sản nhạy với đơn hàng và thuế. Khu công nghiệp, cảng biển phụ thuộc vào việc nhà máy nước ngoài có tiếp tục mở rộng ở Việt Nam hay không. Doanh nghiệp nợ USD lo tỷ giá. Ngay cả trong cùng một ngành, công ty nào có nhiều khách hàng ở nhiều nước, có nguồn nguyên liệu trong nước, có sẵn hợp đồng dài hạn thì chịu tác động nhẹ hơn.</p>
+<p>Mắt xích bốn: VN-Index. Tâm lý phản ứng ngay khi có tin, đôi khi quá đà. Nhưng tác động thật lên lợi nhuận thường phải một đến hai quý sau mới lộ ra trong báo cáo tài chính. Vì vậy, tin thuế quan cuối tháng 11 tác động đến tâm lý trước; còn lợi nhuận bị ảnh hưởng thế nào sẽ phụ thuộc vào mức thuế cuối cùng, danh mục miễn trừ và kết quả đàm phán, những điều hiện chưa có câu trả lời.</p>`,
+edit:'Bốn mắt xích như slide 5 và 7 để người xem nhận ra cấu trúc lặp lại. Đặt một đồng hồ cát cạnh mắt xích 4 để thể hiện độ trễ “1–2 quý”.'},
+{t:'Ba yếu tố cần theo dõi',d:'~35 giây',
+screen:`<h3>Ba yếu tố, bốn tầng tác động</h3>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Fed, lãi suất</th><th>Khối ngoại, ETF</th><th>Xuất khẩu, tỷ giá</th></tr></thead>
+<tbody>
+<tr><td>Tâm lý</td><td>Phản ứng nhanh với tín hiệu</td><td>Bán ròng kéo dài gây lo ngại</td><td>Tin thuế quan gây giật mình</td></tr>
+<tr><td>Dòng tiền</td><td>Tiền có thể về Mỹ</td><td>Trực tiếp, nhất là cổ phiếu lớn</td><td>Gián tiếp qua tỷ giá</td></tr>
+<tr><td>Lợi nhuận</td><td>Chi phí vay, tỷ giá</td><td>Gần như không trực tiếp</td><td>Rõ nhất: đơn hàng, chi phí</td></tr>
+<tr><td>Chỉ số</td><td>Ngắn hạn</td><td>Nhóm vốn hóa lớn</td><td>Dần dần qua kết quả kinh doanh</td></tr>
+</tbody></table></div>
+<small>${R} Mỗi ô là xu hướng thường gặp, không phải quy luật</small>`,
+say:`<p>Tổng kết lại ba nhóm yếu tố quan trọng nhất hiện nay. Mẹo để không bị rối là tách bốn tầng tác động.</p>
+<p>Tầng một, tâm lý: mọi tin tức đều tác động đến đây đầu tiên và nhanh nhất, nhưng cũng dễ phai nhất. Tầng hai, dòng tiền: ai đang mua, ai đang bán. Khối ngoại tác động trực tiếp nhất, nhất là lên cổ phiếu lớn. Tầng ba, lợi nhuận doanh nghiệp: đây là “phần thật” của câu chuyện. Xuất khẩu và tỷ giá tác động rõ nhất ở tầng này. Tầng bốn, chỉ số chung: là kết quả cộng dồn của ba tầng trên, và bị các cổ phiếu lớn chi phối nhiều.</p>
+<p>Nhớ nhé: VN-Index tăng không có nghĩa mọi cổ phiếu đều tăng. Có những phiên chỉ số xanh nhờ vài mã lớn, trong khi phần đông cổ phiếu đỏ. Cách tốt nhất để hiểu bảng này là đi qua một ví dụ, nối tất cả mắt xích lại với nhau.</p>`,
+edit:'Bảng hiện từng hàng một theo lời thoại. Trên điện thoại, có thể tách thành 3 thẻ dọc, mỗi thẻ một yếu tố.'},
+{t:'Ví dụ tổng hợp (giả định)',d:'~45 giây',
+screen:`<h3>${S} Một chuỗi domino giả định</h3>
+<div class="chain">
+<div><b>1</b><span>Lạm phát Mỹ cao hơn dự kiến → Fed phát tín hiệu tăng lãi suất</span></div>
+<div><b>2</b><span>USD mạnh lên → tỷ giá ở Việt Nam chịu áp lực</span></div>
+<div><b>3</b><span>Một số quỹ ngoại bán bớt cổ phiếu Việt Nam → cổ phiếu lớn chịu sức ép</span></div>
+<div><b>4</b><span>DN nợ USD tốn thêm chi phí; DN xuất khẩu được hỗ trợ một phần nhờ tỷ giá</span></div>
+<div><b>5</b><span>VN-Index có thể dao động mạnh, nhưng các ngành không đi cùng một hướng</span></div>
+</div>
+<small>Chuỗi có thể đứt ở bất kỳ mắt xích nào: tin trong nước tốt, NHNN can thiệp, hoặc thị trường đã “tính trước”</small>`,
+say:`<p>Giờ mình thử một tình huống giả định. Nhấn mạnh: đây là ví dụ để hiểu cơ chế, không phải dự báo.</p>
+<p>Giả sử số liệu lạm phát Mỹ ra cao hơn dự kiến. Fed phát tín hiệu sẽ tăng lãi suất thêm. Giá thuê tiền ở Mỹ đắt hơn, gửi tiền ở Mỹ hấp dẫn hơn, đồng USD mạnh lên. Ở Việt Nam, tỷ giá chịu áp lực. Một số quỹ nước ngoài thấy lợi nhuận tính bằng đô la có thể bị bào mòn, nên bán bớt cổ phiếu, chủ yếu là các mã lớn. VN-Index bị kéo xuống, nhà đầu tư trong nước thấy bảng điện đỏ thì lo lắng.</p>
+<p>Nhưng hãy nhìn sâu hơn. Doanh nghiệp xuất khẩu có thể vui hơn một chút vì đổi đô được nhiều tiền đồng hơn. Doanh nghiệp nợ USD thì ngược lại. Và chuỗi domino này có thể dừng giữa chừng: nếu thị trường đã đoán trước chuyện tăng lãi suất từ lâu, nếu Ngân hàng Nhà nước có công cụ giữ tỷ giá ổn định, hay nếu cùng lúc có tin tốt trong nước như lợi nhuận doanh nghiệp tăng mạnh, đàm phán thương mại thuận lợi, thì tác động có thể rất nhỏ, thậm chí đảo chiều. Thị trường không phải phép cộng trừ đơn giản.</p>`,
+edit:'Dựng dạng 5 quân domino đổ lần lượt. Đến câu “có thể dừng giữa chừng”, cho một bàn tay chặn một quân domino. Luôn giữ nhãn “GIẢ ĐỊNH” ở góc màn hình.'},
+{t:'Người mới nên theo dõi gì?',d:'~45 giây',
+screen:`<h3>Hộp đồ nghề của người mới</h3>
+<div class="cols">
+<div class="box"><h4 class="sk">Lịch họp Fed</h4>Lãi suất và lời nói của Fed. Gần nhất: 8–9/12/2026</div>
+<div class="box"><h4 class="sk">Khối ngoại</h4>Mua ròng, bán ròng theo tuần, tháng; không chỉ một phiên</div>
+<div class="box"><h4 class="ref">Tỷ giá</h4>Tỷ giá trung tâm của NHNN, chỉ số USD</div>
+<div class="box"><h4 class="ref">Xuất khẩu, thuế</h4>Số liệu hằng tháng; diễn biến đàm phán với Mỹ</div>
+</div>
+<div class="box"><b>Câu chốt:</b> <span class="ref">Thế giới gió đổi chiều, VN-Index có thể lay động. Nhưng con thuyền đi xa hay không còn nhờ máy và tay lái của chính mình.</span></div>`,
+say:`<p>Vậy là một người mới nên theo dõi gì, và theo dõi đến mức nào?</p>
+<p>Thứ nhất, lịch họp của Fed. Không cần hiểu hết thuật ngữ, chỉ cần biết Fed tăng, giữ hay giảm lãi suất, và họ nói gì về các lần tới. Cuộc họp gần nhất là ngày 8 và 9 tháng 12. Thứ hai, giao dịch khối ngoại, nhưng hãy nhìn theo tuần, theo tháng, đừng hoảng vì một phiên. Thứ ba, tỷ giá trung tâm do Ngân hàng Nhà nước công bố mỗi ngày. Thứ tư, số liệu xuất nhập khẩu hằng tháng và tin tức về đàm phán thuế quan với Mỹ.</p>
+<p>Mức độ hiểu đúng cho người mới là: biết tin đó đi qua đường ống nào, đến nhóm doanh nghiệp nào, và đó là dữ kiện hay chỉ là dự đoán. Bạn không cần đoán đúng thị trường ngày mai.</p>
+<p>Và câu để mang theo: thế giới gió đổi chiều, VN-Index có thể lay động. Nhưng con thuyền đi xa hay không còn nhờ máy và tay lái của chính mình.</p>`,
+edit:'Bốn biểu tượng hộp đồ nghề. Câu chốt hiện trên nền tối, chữ vàng, giữ màn hình 3 giây.'},
+{t:'Lời nhắc cuối',d:'~20 giây',
+screen:`<h3>Yếu tố quốc tế chỉ là một phần của bức tranh</h3>
+<div class="cols">
+<div class="box">Kinh tế trong nước: tăng trưởng, lạm phát, đầu tư công</div>
+<div class="box">Kết quả kinh doanh của từng doanh nghiệp</div>
+<div class="box">Chính sách: lãi suất trong nước, quy định thị trường</div>
+<div class="box">Tâm lý và dòng tiền của nhà đầu tư trong nước</div>
+</div>
+<small>Video chỉ nhằm chia sẻ kiến thức, không phải khuyến nghị mua bán cổ phiếu. Dữ liệu cập nhật đến 02/12/2026.</small>`,
+say:`<p>Một lời nhắc cuối cùng. Những yếu tố quốc tế hôm nay chỉ là một phần của bức tranh. VN-Index còn chịu ảnh hưởng lớn từ kinh tế trong nước, từ kết quả kinh doanh của từng doanh nghiệp, từ chính sách của Nhà nước, như lãi suất trong nước hay quy định thị trường, và từ tâm lý của chính hàng triệu nhà đầu tư Việt Nam. [Ví dụ, trong tháng 11 năm 2026, các ngân hàng trong nước đã đồng loạt giảm lãi suất huy động, một yếu tố trong nước đi ngược chiều với lãi suất Mỹ.]</p>
+<p>Video này chỉ nhằm chia sẻ kiến thức, không phải lời khuyên mua hay bán bất kỳ cổ phiếu nào. Số liệu cập nhật đến ngày 2 tháng 12 năm 2026. Hẹn gặp bạn ở video sau.</p>`,
+edit:'Bốn ô bao quanh con số “VN-Index” ở giữa, cho thấy yếu tố quốc tế chỉ là một mảnh. Kết bằng hình đoàn tàu ở bìa, toa Việt Nam bật máy chạy tiếp.'}
+];
+const deck=document.getElementById('deck'),dots=document.getElementById('dots'),count=document.getElementById('count'),mode=document.getElementById('mode');
+deck.innerHTML=slides.map((s,i)=>`<article class="slide" id="slide-${i+1}" aria-label="Slide ${i+1}">
+<div class="screen"><span class="no">Slide ${i+1} / ${slides.length}</span>${s.screen}</div>
+<div class="vo"><h3>Slide ${i+1}: ${s.t}</h3><span class="dur">Thời lượng gợi ý ${s.d}</span>
+<span class="lbl">Lời thoại</span><div class="say">${s.say}</div>
+<div class="edit"><b>Gợi ý dựng:</b> ${s.edit}</div></div></article>`).join('');
+dots.innerHTML=slides.map((s,i)=>`<button data-i="${i}" aria-label="Đến slide ${i+1}">${i+1}</button>`).join('');
+const items=[...deck.children];let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(items.length-1,i));if(deck.classList.contains('list'))items[cur].scrollIntoView({behavior:'smooth',block:'start'});else deck.scrollTo({left:items[cur].offsetLeft-deck.offsetLeft,behavior:'smooth'});show()};
+const show=()=>{count.textContent=(cur+1)+' / '+items.length;[...dots.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+deck.addEventListener('scroll',()=>{if(deck.classList.contains('list'))return;const i=Math.round(deck.scrollLeft/(deck.clientWidth+24));if(i!==cur){cur=i;show()}},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+mode.onclick=()=>{const on=deck.classList.toggle('list');mode.setAttribute('aria-pressed',on);mode.textContent=on?'Xem từng slide':'Xem toàn bộ kịch bản';if(!on)go(cur)};
+show();
+}
+</script>
