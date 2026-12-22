@@ -14,11 +14,25 @@ android {
         versionName "0.1.0"
     }
 
+    signingConfigs {
+        // Khoa ky rieng cua du an, chi de cai tay len xe (sideload), KHONG dung cho cua hang.
+        // Cam ket vao repo de moi lan build (may nao, GitHub Actions) deu cung chu ky,
+        // nho vay ban moi cai de len ban cu ma khong phai go app.
+        sideload {
+            storeFile file("ex2lab.keystore")
+            storePassword "ex2lab-sideload"
+            keyAlias "ex2lab"
+            keyPassword "ex2lab-sideload"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.sideload
+        }
         release {
             minifyEnabled false
-            // Ky bang khoa debug de cai thu len xe (sideload), khong dua len cua hang.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.sideload
         }
     }
 
