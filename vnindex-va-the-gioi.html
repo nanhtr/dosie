@@ -9,7 +9,7 @@
    COLOUR white page, deep board #0e1813, green #1fb86a, red #e5484d, yellow #f5c400
    TYPE Be Vietnam Pro 800 for titles, 400/500 for text
    LAYOUT title band + train picture; deck as a native horizontal scroller, slide screen above its voice-over; list mode stacks all */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f0d);--ink:light-dark(#111714,#e9efeb);--mute:light-dark(#4a5650,#a7b4ad);--line:light-dark(#dfe5e1,#26302b);--soft:light-dark(#f3f6f4,#141b17);--board:#0e1813;--bink:#eef4f0;--bmute:#9fb2a8;--up:#1fb86a;--dn:#e5484d;--ref:#f5c400;--sky:#5bb8f5}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f0d);--ink:light-dark(#111714,#e9efeb);--mute:light-dark(#4a5650,#a7b4ad);--line:light-dark(#dfe5e1,#26302b);--soft:light-dark(#f3f6f4,#141b17);--board:light-dark(#ffffff,#141b17);--bink:var(--ink);--bmute:var(--mute);--tile:light-dark(#f3f6f4,#1c2621);--up:light-dark(#0f8a4c,#3fd189);--dn:light-dark(#c62f35,#ff6b70);--ref:light-dark(#9a6a00,#f5c400);--sky:light-dark(#1769aa,#5bb8f5)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -45,7 +45,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .deck.list{flex-direction:column;overflow:visible;scroll-snap-type:none;gap:48px}
 .deck.list .slide{border-top:1px solid var(--line);padding-top:28px}
 @media(min-width:1000px){.slide{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-.screen{background:var(--board);color:var(--bink);border-radius:14px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:14px;aspect-ratio:16/9;font-size:clamp(15px,1.6vw,18px);line-height:1.45}
+.screen{background:var(--board);color:var(--bink);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgb(0 0 0 / .06);padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:14px;aspect-ratio:16/9;font-size:clamp(15px,1.6vw,18px);line-height:1.45}
 @media(max-width:700px){.screen{aspect-ratio:auto}}
 .screen .no{color:var(--ref);font-weight:800;font-size:14px}
 .screen h3{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
@@ -53,10 +53,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .screen small{color:var(--bmute);font-size:13px}
 .up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}.ref{color:var(--ref);font-weight:700}.sk{color:var(--sky);font-weight:700}
 .chain{display:grid;gap:6px}
-.chain div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;background:#17241d;border-radius:8px;padding:8px 10px}
+.chain div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;background:var(--tile);border-radius:8px;padding:8px 10px}
 .chain b{color:var(--ref);font-size:13px;font-weight:800;padding-top:2px}
 .cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
-.box{background:#17241d;border-radius:10px;padding:10px 12px}
+.box{background:var(--tile);border-radius:10px;padding:10px 12px}
 .box h4{margin:0 0 4px;font-size:15px}
 .big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vo{display:grid;gap:12px;align-content:start}
@@ -73,7 +73,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid #2a3a31;padding:6px 8px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{color:var(--ref);font-weight:700}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:no-preference){.wheel{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}.puff{animation:puff 3s ease-in-out infinite}}
